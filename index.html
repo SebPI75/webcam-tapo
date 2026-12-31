@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Webcam de Saint Vérand en Beaujolais </title>
-  <meta http-equiv="refresh" content="300">
+  <title>Webcam de Saint Vérand en Beaujolais</title>
+
   <style>
     body {
       margin: 0;
@@ -14,7 +14,9 @@
       font-family: Arial, sans-serif;
       text-align: center;
     }
+
     h1 { font-size: 24px; }
+
     img {
       width: 100%;
       max-width: 1000px;
@@ -23,9 +25,23 @@
     }
   </style>
 </head>
+
 <body>
-  <h1>Ma webcam en direct</h1>
+  <h1>Webcam de Saint Vérand en Beaujolais</h1>
   <p>Image actualisée toutes les 5 minutes</p>
-  <img src="https://res.cloudinary.com/zvua9j6h/image/upload/v1798660379/webcam/latest.jpg" alt="Photo de ma webcam">
+
+  <img
+    id="webcam"
+    src="https://res.cloudinary.com/zvua9j6h/image/upload/v1798660379/webcam/latest.jpg"
+    alt="Photo de ma webcam">
+
+  <script>
+    function actualiserWebcam() {
+      const image = document.getElementById("webcam");
+      image.src = "https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg?t=" + Date.now();
+    }
+
+    setInterval(actualiserWebcam, 5 * 60 * 1000);
+  </script>
 </body>
 </html>
