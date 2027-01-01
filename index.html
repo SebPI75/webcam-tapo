@@ -35,13 +35,18 @@
     src="https://res.cloudinary.com/zvua9j6h/image/upload/v1798660379/webcam/latest.jpg"
     alt="Photo de ma webcam">
 
-  <script>
-    function actualiserWebcam() {
-      const image = document.getElementById("webcam");
-      image.src = "https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg?t=" + Date.now();
-    }
-actualiserWebcam();
-    setInterval(actualiserWebcam, 5 * 60 * 1000);
-  </script>
+ <script>
+  function actualiserWebcam() {
+    const image = document.getElementById("webcam");
+
+    image.src =
+      "https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg?t="
+      + Date.now();
+  }
+
+  actualiserWebcam();
+
+  setInterval(actualiserWebcam, 5 * 60 * 1000);
+</script>
 </body>
 </html>
