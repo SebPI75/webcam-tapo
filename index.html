@@ -145,7 +145,85 @@
       line-height: 1.5;
       font-size: 14px;
     }
+  /* TABLEAU DE BORD METEO */
+    .weather-dashboard {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #102D55, #1B456C);
+      border: 1px solid #345879;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 20px;
+    }
 
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .weather-item {
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .weather-label {
+      color: #D7E8F5;
+      font-size: 13px;
+    }
+
+    .weather-value {
+      color: #FFFFFF;
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .weather-unit {
+      color: #E5A52B;
+      font-size: 13px;
+    }
+
+    .weather-alert {
+      color: #FFD27A;
+      font-weight: bold;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    .wind-compass {
+      font-size: 14px;
+      color: #FFFFFF;
+      margin: 15px auto;
+      text-align: center;
+    }
+
+    .wind-arrow {
+      display: inline-block;
+      color: #E5A52B;
+      font-size: 48px;
+      transform: rotate(0deg);
+      transition: transform 0.5s;
+    }
+
+    .weather-update {
+      color: #B9DDF0;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .weather-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .weather-value {
+        font-size: 21px;
+      }
+    }
     footer {
       text-align: center;
       border-top: 1px solid #344452;
@@ -240,15 +318,86 @@
     </section>
 
     <section class="info-grid">
+<div class="weather-dashboard">
+  <h2>🌤️ Météo de Saint-Vérand</h2>
 
-      <div class="info-card">
-        <h3>La météo locale</h3>
-        <p>
-          Retrouvez prochainement les conditions météo
-          et les relevés de notre station locale.
-        </p>
-      </div>
+  <div class="weather-grid">
+    <div class="weather-item">
+      <div class="weather-label">Température extérieure</div>
+      <div class="weather-value" id="temperature">--</div>
+      <div class="weather-unit">°C</div>
+    </div>
 
+    <div class="weather-item">
+      <div class="weather-label">Humidité</div>
+      <div class="weather-value" id="humidite">--</div>
+      <div class="weather-unit">%</div>
+    </div>
+
+    <div class="weather-item">
+      <div class="weather-label">Vent moyen</div>
+      <div class="weather-value" id="vent">--</div>
+      <div class="weather-unit">km/h</div>
+    </div>
+
+    <div class="weather-item">
+      <div class="weather-label">Rafales</div>
+      <div class="weather-value" id="rafales">--</div>
+      <div class="weather-unit">km/h</div>
+    </div>
+
+    <div class="weather-item">
+      <div class="weather-label">Pluie sur 24 h</div>
+      <div class="weather-value" id="pluie">--</div>
+      <div class="weather-unit">mm</div>
+    </div>
+
+    <div class="weather-item">
+      <div class="weather-label">Pression atmosphérique</div>
+      <div class="weather-value" id="pression">--</div>
+      <div class="weather-unit">hPa</div>
+    </div>
+  </div>
+
+  <div class="weather-item" style="margin-top:12px">
+    <div class="weather-label">Direction du vent</div>
+    <div class="wind-compass">
+      <div class="wind-arrow" id="wind-arrow">↑</div>
+      <div id="wind-direction">--</div>
+    </div>
+  </div>
+
+  <div class="weather-grid" style="margin-top:12px">
+    <div class="weather-item">
+      <div class="weather-label">Tendance sur 3 h</div>
+      <div class="weather-value" id="tendance3h">--</div>
+      <div class="weather-unit">hPa</div>
+    </div>
+
+    <div class="weather-item">
+      <div class="weather-label">Tendance sur 24 h</div>
+      <div class="weather-value" id="tendance24h">--</div>
+      <div class="weather-unit">hPa</div>
+    </div>
+
+    <div class="weather-item">
+      <div class="weather-label">Rafale maximale sur 24 h</div>
+      <div class="weather-value" id="rafale-max">--</div>
+      <div class="weather-unit">km/h</div>
+    </div>
+
+    <div class="weather-item">
+      <div class="weather-label">Direction de la rafale</div>
+      <div class="weather-value" id="rafale-direction">--</div>
+    </div>
+  </div>
+
+  <div class="weather-alert" id="weather-alert"></div>
+
+  <div class="weather-update" id="weather-update">
+    Chargement des données météo...
+  </div>
+</div>
       <div class="info-card">
         <h3>Notre village</h3>
         <p>
@@ -281,6 +430,56 @@
     actualiserWebcam();
 
     setInterval(actualiserWebcam, 60 * 1000);
+    async function actualiserMeteo() {
+  try {
+    const reponse = await fetch(
+      "https://res.cloudinary.com/zvua9j6h/raw/upload/webcam/weather.json?t=" + Date.now()
+    );
+
+    if (!reponse.ok) throw new Error("Données indisponibles");
+
+    const m = await reponse.json();
+
+    document.getElementById("temperature").textContent = m.temperature_c ?? "--";
+    document.getElementById("humidite").textContent = m.humidite ?? "--";
+    document.getElementById("vent").textContent = m.vent_moyen_kmh ?? "--";
+    document.getElementById("rafales").textContent = m.rafale_10min_kmh ?? "--";
+    document.getElementById("pluie").textContent = m.pluie_24h_mm ?? "--";
+    document.getElementById("pression").textContent = m.pression_hpa ?? "--";
+
+    document.getElementById("wind-arrow").style.transform =
+      "rotate(" + (m.direction_vent || 0) + "deg)";
+
+    document.getElementById("wind-direction").textContent =
+      m.direction_vent === 0 ? "Nord ou calme" : m.direction_vent + "°";
+
+    document.getElementById("tendance3h").textContent =
+      m.tendance_3h_hpa == null ? "En attente" : m.tendance_3h_hpa;
+
+    document.getElementById("tendance24h").textContent =
+      m.tendance_24h_hpa == null ? "En attente" : m.tendance_24h_hpa;
+
+    document.getElementById("rafale-max").textContent =
+      m.rafale_max_24h_kmh ?? "--";
+
+    document.getElementById("rafale-direction").textContent =
+      m.direction_rafale_max_24h == null ? "--" : m.direction_rafale_max_24h + "°";
+
+    document.getElementById("weather-alert").textContent =
+      m.alerte_chute_rapide ? "⚠️ Attention : chute rapide de la pression !" : "";
+
+    document.getElementById("weather-update").textContent =
+      "Dernière mise à jour : " +
+      new Date(m.mise_a_jour).toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
+
+  } catch (erreur) {
+    document.getElementById("weather-update").textContent =
+      "Données météo temporairement indisponibles.";
+  }
+}
+
+actualiserMeteo();
+setInterval(actualiserMeteo, 5 * 60 * 1000);
   </script>
 
 </body>
