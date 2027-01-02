@@ -474,50 +474,65 @@
   </div>
 
   <script>
-    function actualiserWebcam() {
-      const image = document.getElementById("webcam");
+   function actualiserWebcam() {
+  const image = document.getElementById("webcam");
+  image.src =
+    "https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg?t="
+    + Date.now();
+}
 
-      image.src =
-        "https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg?t="
-        + Date.now();
-    }
+actualiserWebcam();
+setInterval(actualiserWebcam, 60 * 1000);
 
-    actualiserWebcam();
-
-    setInterval(actualiserWebcam, 60 * 1000);
-    async function actualiserMeteo() {
+async function actualiserMeteo() {
   try {
     const reponse = await fetch(
-      "https://res.cloudinary.com/zvua9j6h/raw/upload/webcam/weather.json?t=" + Date.now()
+      "https://res.cloudinary.com/zvua9j6h/raw/upload/webcam/weather.json?t="
+      + Date.now()
     );
 
     if (!reponse.ok) throw new Error("Données indisponibles");
 
     const m = await reponse.json();
 
-    document.getElementById("temperature").textContent = m.temperature_c ?? "--";
-    document.getElementById("humidite").textContent = m.humidite ?? "--";
-    document.getElementById("vent").textContent = m.vent_moyen_kmh ?? "--";
-    document.getElementById("rafales").textContent = m.rafale_10min_kmh ?? "--";
-    document.getElementById("pluie").textContent = m.pluie_24h_mm ?? "--";
-    document.getElementById("pression").textContent = m.pression_hpa ?? "--";
+    document.getElementById("temperature").textContent =
+      m.temperature_c ?? "--";
+
+    document.getElementById("humidite").textContent =
+      m.humidite ?? "--";
+
+    document.getElementById("vent").textContent =
+      m.vent_moyen_kmh ?? "--";
+
+    document.getElementById("rafales").textContent =
+      m.rafale_10min_kmh ?? "--";
+
+    document.getElementById("pluie").textContent =
+      m.pluie_24h_mm ?? "--";
+
+    document.getElementById("pression").textContent =
+      m.pression_hpa ?? "--";
+
     const vitesseVent = Number(m.vent_moyen_kmh);
-const directionVent = Number(m.direction_vent);
-const pointsCardinaux = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+    const directionVent = Number(m.direction_vent);
 
-if (vitesseVent < 1 || !Number.isFinite(directionVent)) {
-  document.getElementById("wind-arrow").style.display = "none";
-  document.getElementById("wind-direction").textContent = "Calme";
-} else {
-  document.getElementById("wind-arrow").style.display = "block";
-  document.getElementById("wind-arrow").style.transform =
-    "translate(-50%, -50%) rotate(" + directionVent + "deg)";
+    const pointsCardinaux = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
 
-  const secteur = pointsCardinaux[Math.round(directionVent / 45) % 8];
+    if (vitesseVent < 1 || !Number.isFinite(directionVent)) {
+      document.getElementById("wind-arrow").style.display = "none";
+      document.getElementById("wind-direction").textContent = "Calme";
+    } else {
+      document.getElementById("wind-arrow").style.display = "block";
 
-  document.getElementById("wind-direction").textContent =
-    "Vient du " + secteur + " (" + Math.round(directionVent) + "°)";
-}
+      document.getElementById("wind-arrow").style.transform =
+        "translate(-50%, -50%) rotate(" + directionVent + "deg)";
+
+      const secteur =
+        pointsCardinaux[Math.round(directionVent / 45) % 8];
+
+      document.getElementById("wind-direction").textContent =
+        "Vient du " + secteur + " (" + Math.round(directionVent) + "°)";
+    }
 
     document.getElementById("tendance3h").textContent =
       m.tendance_3h_hpa == null ? "En attente" : m.tendance_3h_hpa;
@@ -529,16 +544,24 @@ if (vitesseVent < 1 || !Number.isFinite(directionVent)) {
       m.rafale_max_24h_kmh ?? "--";
 
     document.getElementById("rafale-direction").textContent =
-      m.direction_rafale_max_24h == null ? "--" : m.direction_rafale_max_24h + "°";
+      m.direction_rafale_max_24h == null
+        ? "--"
+        : m.direction_rafale_max_24h + "°";
 
     document.getElementById("weather-alert").textContent =
-      m.alerte_chute_rapide ? "⚠️ Attention : chute rapide de la pression !" : "";
+      m.alerte_chute_rapide
+        ? "⚠️ Attention : chute rapide de la pression !"
+        : "";
 
     document.getElementById("weather-update").textContent =
       "Dernière mise à jour : " +
-      new Date(m.mise_a_jour).toLocaleString("fr-FR", { timeZone: "Europe/Paris" });
+      new Date(m.mise_a_jour).toLocaleString("fr-FR", {
+        timeZone: "Europe/Paris"
+      });
 
   } catch (erreur) {
+    console.error("Erreur météo :", erreur);
+
     document.getElementById("weather-update").textContent =
       "Données météo temporairement indisponibles.";
   }
