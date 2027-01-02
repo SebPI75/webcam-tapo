@@ -3,73 +3,285 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Webcam de Saint Vérand en Beaujolais</title>
+
+  <title>Webcam Saint-Vérand en Beaujolais | Vue en direct</title>
+
+  <meta name="description" content="Découvrez Saint-Vérand en Beaujolais grâce à sa webcam. Consultez la vue du village et profitez bientôt des informations météo locales.">
+
+  <meta name="theme-color" content="#102D55">
+
+  <link rel="icon" type="image/png" href="logo.png">
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      padding: 20px;
-      background: #171717;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
+      background: #101820;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
-    h1 { font-size: 24px; }
-    .logo {
-  text-align: left;
-  margin-bottom: 15px;
-}
-
-.logo img {
-  width: 140px;
-  max-width: 140px;
-  height: auto;
-}
-    img {
+    .container {
       width: 100%;
-      max-width: 1000px;
-      height: auto;
-      border-radius: 8px;
+      max-width: 1150px;
+      margin: auto;
+      padding: 20px;
     }
-    .message {
-  max-width: 1000px;
-  margin: 15px auto;
-  padding: 12px;
-  background: #292929;
-  border-radius: 8px;
-  color: white;
-  font-size: 16px;
-}
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 0 25px;
+    }
+
+    .logo img {
+      width: 115px;
+      height: auto;
+      display: block;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      margin: 7px 0 0;
+      color: #E5A52B;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #102D55, #1B456C);
+      padding: 28px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+      border-left: 5px solid #E5A52B;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: 27px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #D7E8F5;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 25px 0 12px;
+    }
+
+    .section-title h2 {
+      font-size: 21px;
+      margin: 0;
+    }
+
+    .status {
+      background: #183F2D;
+      color: #8CE0A8;
+      padding: 7px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .webcam-card {
+      background: #1B2732;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #344452;
+    }
+
+    .webcam-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 9px;
+    }
+
+    .image-info {
+      color: #B9DDF0;
+      text-align: center;
+      font-size: 13px;
+      padding: 12px 5px 3px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .info-card {
+      background: #1B2732;
+      border: 1px solid #344452;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      color: #E5A52B;
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    .info-card p {
+      color: #D0DCE5;
+      margin: 0;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid #344452;
+      margin-top: 35px;
+      padding: 25px 10px;
+      color: #AABAC8;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    footer strong {
+      color: #E5A52B;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 14px;
+      }
+
+      header {
+        gap: 12px;
+      }
+
+      .logo img {
+        width: 82px;
+      }
+
+      .brand h1 {
+        font-size: 21px;
+      }
+
+      .brand p {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      .hero {
+        padding: 21px;
+      }
+
+      .hero h2 {
+        font-size: 22px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
-  <link rel="icon" type="image/png" href="logo.png">
 </head>
-  
+
 <body>
-  <div class="logo">
-    <img src="logo.png" alt="Logo Webcam Saint-Vérand">
+
+  <div class="container">
+
+    <header>
+      <div class="logo">
+        <img src="logo.png" alt="Logo Webcam Saint-Vérand">
+      </div>
+
+      <div class="brand">
+        <h1>SAINT-VÉRAND</h1>
+        <p>WEBCAM EN BEAUJOLAIS</p>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Bienvenue à Saint-Vérand !</h2>
+      <p>
+        Un regard sur notre village au cœur du Beaujolais
+        et de ses magnifiques paysages des Pierres Dorées.
+      </p>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>La webcam en direct</h2>
+        <span class="status">● EN LIGNE</span>
+      </div>
+
+      <div class="webcam-card">
+        <img
+          id="webcam"
+          class="webcam-image"
+          src="https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg"
+          alt="Vue de Saint-Vérand en Beaujolais">
+
+        <div class="image-info">
+          Image actualisée automatiquement toutes les 5 minutes
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+
+      <div class="info-card">
+        <h3>La météo locale</h3>
+        <p>
+          Retrouvez prochainement les conditions météo
+          et les relevés de notre station locale.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>Notre village</h3>
+        <p>
+          Saint-Vérand, au cœur du Beaujolais,
+          entre nature, paysages et Pierres Dorées.
+        </p>
+      </div>
+
+    </section>
+
+    <footer>
+      <strong>WEBCAM SAINT-VÉRAND EN BEAUJOLAIS</strong>
+      <br>
+      Une fenêtre ouverte sur notre village.
+      <br>
+      © 2027 - Tous droits réservés
+    </footer>
+
   </div>
-  <h1>Webcam de Saint Vérand en Beaujolais</h1>
-  <p>Image actualisée toutes les 5 minutes</p>
-  <div class="message">
-  Bienvenue sur la webcam de Saint-Vérand, village du Beaujolais Pierres Dorées !
-</div>
-   <img
-    id="webcam"
-    src="https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg"
-    alt="Photo de ma webcam">
- <script>
-  function actualiserWebcam() {
-    const image = document.getElementById("webcam");
 
-    image.src =
-      "https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg?t="
-      + Date.now();
-  }
+  <script>
+    function actualiserWebcam() {
+      const image = document.getElementById("webcam");
 
-  actualiserWebcam();
+      image.src =
+        "https://res.cloudinary.com/zvua9j6h/image/upload/webcam/latest.jpg?t="
+        + Date.now();
+    }
 
-  setInterval(actualiserWebcam, 60 * 1000);
-</script>
+    actualiserWebcam();
+
+    setInterval(actualiserWebcam, 60 * 1000);
+  </script>
+
 </body>
 </html>
