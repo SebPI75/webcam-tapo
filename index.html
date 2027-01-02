@@ -147,44 +147,39 @@
     }
   /* TABLEAU DE BORD METEO */
     .weather-dashboard {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, #102D55, #1B456C);
-      border: 1px solid #345879;
-      border-radius: 14px;
-      padding: 20px;
-      margin-top: 20px;
-    }
+  background: linear-gradient(135deg, #102D55, #1B456C);
+  border: 1px solid #345879;
+  border-radius: 14px;
+  padding: 14px;
+  margin-top: 20px;
+}
 
-    .weather-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .weather-item {
-      background: rgba(0,0,0,0.18);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 15px;
-      text-align: center;
-    }
-
-    .weather-label {
-      color: #D7E8F5;
-      font-size: 13px;
-    }
-
-    .weather-value {
-      color: #FFFFFF;
-      font-size: 25px;
-      font-weight: bold;
-      margin-top: 8px;
-    }
-
-    .weather-unit {
-      color: #E5A52B;
-      font-size: 13px;
-    }
+   .weather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.weather-item {
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 9px;
+  text-align: center;
+}
+.weather-label {
+  color: #D7E8F5;
+  font-size: 11px;
+}
+.weather-value {
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+.weather-unit {
+  color: #E5A52B;
+  font-size: 12px;
+}
 
     .weather-alert {
       color: #FFD27A;
@@ -194,19 +189,51 @@
     }
 
     .wind-compass {
-      font-size: 14px;
-      color: #FFFFFF;
-      margin: 15px auto;
-      text-align: center;
-    }
+  color: #FFFFFF;
+  margin: 12px auto;
+  text-align: center;
+}
 
-    .wind-arrow {
-      display: inline-block;
-      color: #E5A52B;
-      font-size: 48px;
-      transform: rotate(0deg);
-      transition: transform 0.5s;
-    }
+.compass-rose {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 12px auto;
+  border: 2px solid #B9DDF0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.compass-rose span {
+  position: absolute;
+  color: #D7E8F5;
+  font-size: 11px;
+  font-weight: bold;
+  transform: translate(-50%, -50%);
+}
+
+.dir-n { top: 10%; left: 50%; }
+.dir-ne { top: 22%; left: 78%; }
+.dir-e { top: 50%; left: 90%; }
+.dir-se { top: 78%; left: 78%; }
+.dir-s { top: 90%; left: 50%; }
+.dir-so { top: 78%; left: 22%; }
+.dir-o { top: 50%; left: 10%; }
+.dir-no { top: 22%; left: 22%; }
+
+.wind-arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #FF8A00;
+  font-size: 43px;
+  font-weight: bold;
+  line-height: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transform-origin: center;
+  transition: transform 0.5s;
+  text-shadow: 0 0 7px rgba(255,138,0,0.6);
+}
 
     .weather-update {
       color: #B9DDF0;
@@ -324,66 +351,94 @@
   <div class="weather-grid">
     <div class="weather-item">
       <div class="weather-label">Température extérieure</div>
-      <div class="weather-value" id="temperature">--</div>
-      <div class="weather-unit">°C</div>
+     <div class="weather-value">
+  <span id="temperature">--</span>
+  <span class="weather-unit">°C</span>
+</div>
     </div>
 
     <div class="weather-item">
       <div class="weather-label">Humidité</div>
-      <div class="weather-value" id="humidite">--</div>
-      <div class="weather-unit">%</div>
+     <div class="weather-value">
+  <span id="humidite">--</span>
+  <span class="weather-unit">%</span>
+</div>
     </div>
 
     <div class="weather-item">
       <div class="weather-label">Vent moyen</div>
-      <div class="weather-value" id="vent">--</div>
-      <div class="weather-unit">km/h</div>
+<div class="weather-value">
+  <span id="vent">--</span>
+  <span class="weather-unit">km/h</span>
+</div>
     </div>
 
     <div class="weather-item">
       <div class="weather-label">Rafales</div>
-      <div class="weather-value" id="rafales">--</div>
-      <div class="weather-unit">km/h</div>
+      <div class="weather-value">
+  <span id="rafales">--</span>
+  <span class="weather-unit">km/h</span>
+</div>
     </div>
 
     <div class="weather-item">
       <div class="weather-label">Pluie sur 24 h</div>
-      <div class="weather-value" id="pluie">--</div>
-      <div class="weather-unit">mm</div>
+      <div class="weather-value">
+  <span id="pluie">--</span>
+  <span class="weather-unit">mm</span>
+</div>
     </div>
 
     <div class="weather-item">
       <div class="weather-label">Pression atmosphérique</div>
-      <div class="weather-value" id="pression">--</div>
-      <div class="weather-unit">hPa</div>
+      <div class="weather-value">
+  <span id="pression">--</span>
+  <span class="weather-unit">hPa</span>
+</div>
     </div>
   </div>
 
   <div class="weather-item" style="margin-top:12px">
-    <div class="weather-label">Direction du vent</div>
-    <div class="wind-compass">
+  <div class="weather-label">Direction du vent</div>
+  <div class="wind-compass">
+    <div class="compass-rose">
+      <span class="dir-n">N</span>
+      <span class="dir-ne">NE</span>
+      <span class="dir-e">E</span>
+      <span class="dir-se">SE</span>
+      <span class="dir-s">S</span>
+      <span class="dir-so">SO</span>
+      <span class="dir-o">O</span>
+      <span class="dir-no">NO</span>
       <div class="wind-arrow" id="wind-arrow">↑</div>
-      <div id="wind-direction">--</div>
     </div>
+    <div id="wind-direction">--</div>
   </div>
+</div>
 
   <div class="weather-grid" style="margin-top:12px">
     <div class="weather-item">
       <div class="weather-label">Tendance sur 3 h</div>
-      <div class="weather-value" id="tendance3h">--</div>
-      <div class="weather-unit">hPa</div>
+      <div class="weather-value">
+  <span id="tendance3h">--</span>
+  <span class="weather-unit">hPa</span>
+</div>
     </div>
 
     <div class="weather-item">
       <div class="weather-label">Tendance sur 24 h</div>
-      <div class="weather-value" id="tendance24h">--</div>
-      <div class="weather-unit">hPa</div>
+     <div class="weather-value">
+  <span id="tendance24h">--</span>
+  <span class="weather-unit">hPa</span>
+</div>
     </div>
 
     <div class="weather-item">
       <div class="weather-label">Rafale maximale sur 24 h</div>
-      <div class="weather-value" id="rafale-max">--</div>
-      <div class="weather-unit">km/h</div>
+     <div class="weather-value">
+  <span id="rafale-max">--</span>
+  <span class="weather-unit">km/h</span>
+</div>
     </div>
 
     <div class="weather-item">
@@ -447,11 +502,52 @@
     document.getElementById("pluie").textContent = m.pluie_24h_mm ?? "--";
     document.getElementById("pression").textContent = m.pression_hpa ?? "--";
 
-    document.getElementById("wind-arrow").style.transform =
-      "rotate(" + (m.direction_vent || 0) + "deg)";
+    .wind-compass {
+  color: #FFFFFF;
+  margin: 12px auto;
+  text-align: center;
+}
 
-    document.getElementById("wind-direction").textContent =
-      m.direction_vent === 0 ? "Nord ou calme" : m.direction_vent + "°";
+.compass-rose {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 12px auto;
+  border: 2px solid #B9DDF0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.compass-rose span {
+  position: absolute;
+  color: #D7E8F5;
+  font-size: 11px;
+  font-weight: bold;
+  transform: translate(-50%, -50%);
+}
+
+.dir-n { top: 10%; left: 50%; }
+.dir-ne { top: 22%; left: 78%; }
+.dir-e { top: 50%; left: 90%; }
+.dir-se { top: 78%; left: 78%; }
+.dir-s { top: 90%; left: 50%; }
+.dir-so { top: 78%; left: 22%; }
+.dir-o { top: 50%; left: 10%; }
+.dir-no { top: 22%; left: 22%; }
+
+.wind-arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #FF8A00;
+  font-size: 43px;
+  font-weight: bold;
+  line-height: 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transform-origin: center;
+  transition: transform 0.5s;
+  text-shadow: 0 0 7px rgba(255,138,0,0.6);
+}
 
     document.getElementById("tendance3h").textContent =
       m.tendance_3h_hpa == null ? "En attente" : m.tendance_3h_hpa;
