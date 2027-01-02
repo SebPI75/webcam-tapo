@@ -501,52 +501,22 @@
     document.getElementById("rafales").textContent = m.rafale_10min_kmh ?? "--";
     document.getElementById("pluie").textContent = m.pluie_24h_mm ?? "--";
     document.getElementById("pression").textContent = m.pression_hpa ?? "--";
+    const vitesseVent = Number(m.vent_moyen_kmh);
+const directionVent = Number(m.direction_vent);
+const pointsCardinaux = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
 
-    .wind-compass {
-  color: #FFFFFF;
-  margin: 12px auto;
-  text-align: center;
-}
+if (vitesseVent < 1 || !Number.isFinite(directionVent)) {
+  document.getElementById("wind-arrow").style.display = "none";
+  document.getElementById("wind-direction").textContent = "Calme";
+} else {
+  document.getElementById("wind-arrow").style.display = "block";
+  document.getElementById("wind-arrow").style.transform =
+    "translate(-50%, -50%) rotate(" + directionVent + "deg)";
 
-.compass-rose {
-  position: relative;
-  width: 130px;
-  height: 130px;
-  margin: 12px auto;
-  border: 2px solid #B9DDF0;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.06);
-}
+  const secteur = pointsCardinaux[Math.round(directionVent / 45) % 8];
 
-.compass-rose span {
-  position: absolute;
-  color: #D7E8F5;
-  font-size: 11px;
-  font-weight: bold;
-  transform: translate(-50%, -50%);
-}
-
-.dir-n { top: 10%; left: 50%; }
-.dir-ne { top: 22%; left: 78%; }
-.dir-e { top: 50%; left: 90%; }
-.dir-se { top: 78%; left: 78%; }
-.dir-s { top: 90%; left: 50%; }
-.dir-so { top: 78%; left: 22%; }
-.dir-o { top: 50%; left: 10%; }
-.dir-no { top: 22%; left: 22%; }
-
-.wind-arrow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  color: #FF8A00;
-  font-size: 43px;
-  font-weight: bold;
-  line-height: 1;
-  transform: translate(-50%, -50%) rotate(0deg);
-  transform-origin: center;
-  transition: transform 0.5s;
-  text-shadow: 0 0 7px rgba(255,138,0,0.6);
+  document.getElementById("wind-direction").textContent =
+    "Vient du " + secteur + " (" + Math.round(directionVent) + "°)";
 }
 
     document.getElementById("tendance3h").textContent =
